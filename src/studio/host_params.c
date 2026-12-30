@@ -27,8 +27,8 @@ static int profile_change(const zmk_event_t *eh) {
     restart(K_MSEC(CONFIG_BT_CONN_PARAM_UPDATE_TIMEOUT + 200));
     return ZMK_EV_EVENT_BUBBLE;
 }
-ZMK_LISTENER(corne_host, profile_change);
-ZMK_SUBSCRIPTION(corne_host, zmk_ble_active_profile_changed);
+ZMK_LISTENER(keyboard_host, profile_change);
+ZMK_SUBSCRIPTION(keyboard_host, zmk_ble_active_profile_changed);
 
 int __real_bt_conn_le_param_update(struct bt_conn *conn, const struct bt_le_conn_param *param);
 int __wrap_bt_conn_le_param_update(struct bt_conn *conn, const struct bt_le_conn_param *param);
@@ -94,12 +94,11 @@ done:
     bt_conn_unref(conn);
 }
 
-#if IS_ENABLED(CONFIG_ZMK_DISPLAY) && IS_ENABLED(CONFIG_SHIELD_NICE_VIEW)
+#if IS_ENABLED(CONFIG_ZMK_DISPLAY)
 #include <stdio.h>
 #include <lvgl.h>
 #include <zmk/display.h>
 #include <zmk/events/layer_state_changed.h>
-#include "widgets/util.h"
 
 #define LINK_HOLD_MS 3000U
 static atomic_t layer_held;
@@ -121,21 +120,37 @@ static void draw_link(lv_obj_t *canvas) {
         bt_conn_unref(conn);
     }
 
-    // Match the orientation and theme of the nice!view profile panel.
-    lv_draw_label_dsc_t dsc;
-    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
-    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 0, 3, CANVAS_SIZE, &dsc, "BT ms");
-    canvas_draw_text(canvas, 0, 46, CANVAS_SIZE, &dsc, latency);
-    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 0, 23, CANVAS_SIZE, &dsc, interval);
-    rotate_canvas(canvas);
+    // The nice!oled panel is mounted vertically. Draw in portrait coordinates
+    // and use the same rotation as the status widget.
+    static uint8_t portrait[32 * 128] __aligned(4);
+    uint8_t *pixels = lv_canvas_get_draw_buf(canvas)->data;
+    lv_canvas_set_buffer(canvas, portrait, 32, 128, LV_COLOR_FORMAT_L8);
+    lv_canvas_fill_bg(canvas, lv_color_black(), LV_OPA_COVER);
+    lv_layer_t layer;
+    lv_canvas_init_layer(canvas, &layer);
+    lv_draw_label_dsc_t label;
+    lv_draw_label_dsc_init(&label);
+    label.color = lv_color_white();
+    label.font = &lv_font_montserrat_10;
+    label.align = LV_TEXT_ALIGN_CENTER;
+    const char *lines[] = {"BT", interval, "ms", latency};
+    const int y[] = {15, 43, 59, 91};
+    for (size_t n = 0; n < ARRAY_SIZE(lines); n++) {
+        lv_area_t area = {0, y[n], 31, y[n] + 23};
+        label.text = lines[n];
+        lv_draw_label(&layer, &label, &area);
+    }
+    lv_canvas_finish_layer(canvas, &layer);
+    lv_draw_sw_rotate(portrait, pixels, 32, 128, 32, 128, LV_DISPLAY_ROTATION_270,
+                      LV_COLOR_FORMAT_L8);
+    lv_canvas_set_buffer(canvas, pixels, 128, 32, LV_COLOR_FORMAT_L8);
+    lv_obj_center(canvas);
     lv_obj_invalidate(canvas);
 }
 
 static void render_link(struct k_work *work) {
     static lv_obj_t *canvas;
-    static uint8_t pixels[CANVAS_BUF_SIZE] __aligned(4);
+    static uint8_t pixels[128 * 32] __aligned(4);
     // Recheck elapsed time even for a refresh queued during a previous hold.
     bool held = atomic_get(&layer_held);
     uint32_t elapsed = k_uptime_get_32() - (uint32_t)atomic_get(&pressed_at);
@@ -152,8 +167,8 @@ static void render_link(struct k_work *work) {
     if (zmk_display_is_initialized()) {
         if (!canvas) {
             canvas = lv_canvas_create(lv_layer_top());
-            lv_canvas_set_buffer(canvas, pixels, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
-            lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 24, 0);
+            lv_canvas_set_buffer(canvas, pixels, 128, 32, LV_COLOR_FORMAT_L8);
+            lv_obj_center(canvas);
         }
         draw_link(canvas);
         lv_obj_clear_flag(canvas, LV_OBJ_FLAG_HIDDEN);
@@ -172,6 +187,6 @@ static int layer_change(const zmk_event_t *eh) {
     }
     return ZMK_EV_EVENT_BUBBLE;
 }
-ZMK_LISTENER(corne_link_screen, layer_change);
-ZMK_SUBSCRIPTION(corne_link_screen, zmk_layer_state_changed);
+ZMK_LISTENER(keyboard_link_screen, layer_change);
+ZMK_SUBSCRIPTION(keyboard_link_screen, zmk_layer_state_changed);
 #endif

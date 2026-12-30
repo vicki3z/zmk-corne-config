@@ -1,6 +1,5 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
-
 config SHIELD_NEST_CORNE_LEFT
     def_bool $(shields_list_contains,nest_corne_left)
 

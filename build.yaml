@@ -1,9 +1,9 @@
 ---
 include:
   - board: nice_nano//zmk
-    shield: nest_corne_right nice_view
+    shield: nest_corne_right nice_oled
   - board: nice_nano//zmk
-    shield: nest_corne_left nice_view
+    shield: nest_corne_left nice_oled
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: nest_corne_studio_left

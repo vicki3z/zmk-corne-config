@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: mctechnology17
+      url-base: https://github.com/mctechnology17
 
   projects:
     - name: zmk
@@ -46,6 +48,11 @@ manifest:
     - name: zmk-module-battery-history
     - name: zmk-module-settings-rpc
     - name: zmk-module-runtime-input-processor
+
+    # ---- OLED screens ----
+    - name: zmk-nice-oled
+      remote: mctechnology17
+      revision: zmk-v0.4
 
     # ---- DYA Studio: runtime combos / macros / tap dance ----
     # These modules import zmk-feature-custom-settings themselves.
