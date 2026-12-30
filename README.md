@@ -1,99 +1,150 @@
-## 固件更新与刷写步骤
+# Eyelash Corne ZMK Config
 
-本版优化了蓝牙连接延迟，依次优先请求 7.5、11.25 和 15 毫秒的连接间隔，实际值由主机决定。按键按下和松开的默认防抖时间均为 **3 毫秒**。按住左手 MO1 满 3 秒，可在左手主控屏幕查看实际连接间隔和 P 值，松开即恢复原画面。
+My ZMK firmware config for the Eyelash Peripherals Corne: 42 keys, plus a joystick, a volume knob and one extra key on the left half.
 
-**升级前请先备份自定义键位和设置。** 重置会清除已保存的设置和蓝牙配对。为使新版默认值生效，请使用同一型号、同一分支固件包，按以下顺序操作。
+**This keyboard is not the same as [foostan's Corne](https://github.com/foostan/crkbd). Standard `corne` firmware will not work on it.**
 
-1. 先将同一个 `settings_reset` 固件分别刷入左手和右手，等两边完成重置。
-2. 再将文件名含 `left` 的固件刷入左手，含 `right` 的固件刷入右手。
-3. 重启两半，在电脑或手机上移除旧配对，重新配对。恢复自定义设置时，请保留 3 毫秒防抖值。
+![Photo of the Eyelash Peripherals Corne](https://ae01.alicdn.com/kf/Sa797fee25edd44248fbfdb0e13d44e00B.jpg)
 
-本版已支持通过蓝牙在 **DYA Studio** 中改键。蓝牙传输较慢，读取配置和保存改动都可能需要较长时间。请等待操作完成后再断开连接。**建议优先用 USB 数据线连接左手主控进行改键。**
+## Keymap
 
-## Firmware update and flashing instructions
+The keymap lives in [`config/eyelash_corne.keymap`](config/eyelash_corne.keymap).
 
-To reduce Bluetooth latency, the keyboard requests a 7.5 ms connection interval first, then 11.25 ms and 15 ms if needed. The host determines the actual interval. Both press and release debounce default to **3 ms**. Hold MO1 on the left half for 3 seconds to see the negotiated interval and peripheral latency (P) on the left display. Release MO1 to return to the normal screen.
+| Layer | How to reach it |
+|---|---|
+| QWERTY | Default |
+| L1 - Number | Hold the middle left thumb key |
+| L2 - Symbol | Hold the middle right thumb key |
+| Fn | Hold Space or Enter |
 
-**Back up your custom keymap and settings first.** Resetting clears saved settings and Bluetooth pairings. To apply the new defaults, use one firmware package for your model and branch and follow these steps in order.
+In the diagrams below, `·` means the key does the same as on the QWERTY layer.
 
-1. Flash the same `settings_reset` firmware to each half. Wait for both resets to finish.
-2. Flash the file containing `left` to the left half and the file containing `right` to the right half.
-3. Restart both halves, forget the old pairing on your computer or phone, and pair again. Keep debounce at 3 ms when restoring custom settings.
+### QWERTY
 
-You can now remap keys over Bluetooth in **DYA Studio**. Bluetooth transfers are slower, so loading and saving settings can take longer. Wait for each operation to finish before disconnecting. **For faster editing, connect the left half via a USB data cable.**
+```
+Tab    Q  W  E  R  T        Y  U  I  O  P  Esc
+Shift  A  S  D  F  G        H  J  K  L  ;  '
+Ctrl   Z  X  C  V  B        N  M  ,  .  /  RAlt
 
----
+      GUI  L1  Space        Enter  L2  Bspc
+```
 
-## DYA Studio 蓝牙改键
+- Double-tap Shift for Caps Lock.
+- Space and Enter type normally when tapped, and switch to the Fn layer when held.
 
-1. 将键盘与电脑配对，选择蓝牙输出，再打开 [DYA Studio](https://studio.dya.cormoran.works/) 选择 Bluetooth。USB 和蓝牙均无需解锁。
-2. 左手主控切换到蓝牙输出时会广播 60 秒。如搜索不到键盘，按住左手 L1，再按 **C** 重新广播 60 秒。广播结束后仍可继续当前连接。此键位替代了 L1 上原先透传的 C。
-3. 蓝牙改键时，固件会拒绝 Studio 的通道切换请求，网页可能显示切换失败。如需通过页面切换，请先使用 USB 输出并通过 USB 连接 Studio。实体切换键仍可使用，切换前请保存改动。
+### L1 - Number
 
-请仅连接可信设备。60 秒只限制广播时间，不会锁定改键权限。
+```
+·      1  2  3  +  -        BT1   BT2   BT3  BT4    Studio  Bspc
+·      4  5  6  =  /        Left  Down  Up   Right  Home    PgUp
+Deb-   7  8  9  0  *        RGB   RGB   RGB  RGB    End     PgDn
 
----
+      Deb+  ·  ·            Ins  Del  ·
+```
 
-# 防抖时间调整
+- `BT1` to `BT4` select a Bluetooth profile.
+- `Studio` makes the keyboard discoverable to DYA Studio for 60 seconds.
+- `Deb-` and `Deb+` adjust the [debounce time](#debounce).
+- The RGB keys on `N` `M` `,` `.` are: previous effect, effect speed up, brightness up, brightness down.
 
-**更新时间：2026/12/22**
+### L2 - Symbol
 
-防抖默认值为 **3 ms**，可在 **1–20 ms** 范围内调整。**数值越小，按键响应延迟越低，但对键盘轴体的机械性能要求越高**：如果轴体回弹或触点不稳定，过小的防抖值容易出现双击、连击或断触，需要适当调大；如果轴体品质较好，可以尝试 1–3 ms。修改后会掉电保存，并自动同步到左右两半。
+```
+·      {  }  :  @  ?        +  ^  *  /  #  ·
+\      ,  .  =  '  "        -  _  !  <  >  ·
+;      (  )  ~  `  $        &  |  %  [  ]  ·
 
-### 按键调整（L1 层）
+      ·  ·  Space           Enter  ·  ·
+```
 
-- 按住层 1 切换键 `&mo 1`；
-- 在 L1 层，基础层 **Ctrl** 位置（左下字母行最左侧键）为 `Debounce -`，每按一次减 1 ms；
-- 基础层 **Win** 位置（左手拇指第一颗键）为 `Debounce +`，每按一次加 1 ms；
-- 到达 1 ms 或 20 ms 后不再变化。DYA Studio 键位编辑器的“其他/Misc”分类中也能看到 `Debounce -` 和 `Debounce +`。
+Shift and Ctrl type `\` and `;` on this layer. For a shortcut such as Ctrl + `/`, press Ctrl first, then hold L2.
 
-### 通过 DYA Studio 调整
+### Fn
 
-1. 刷入包含本功能的固件并连接键盘（USB 或蓝牙）。
-2. 打开 DYA Studio，进入左侧 **Settings** 页面。
-3. 在 Power Management 下方点击展开 **Advanced Settings**。
-4. 点击 `debounce` 分组展开，修改 `ms` 的数值（1–20）；输入后先写入运行内存。
-5. 点击 `debounce` 分组右上角的 **Save** 保存到键盘 flash；**Discard** 撤销未保存修改，**Reset** 恢复默认 3 ms。
-6. 如果列表为空，点击 Advanced Settings 右上角的 **Reload**；如果仍看不到 `debounce`，请确认已刷入最新固件（固件需注册 `debounce` 自定义子系统）。
+```
+Unlock  F1     F2      F3       F4       F5        F6       F7      F8       F9      F10     F11
+·       USB    LClick  MClick   RClick   MB4       Boot     LClick  MClick   RClick  PrtSc   F12
+·       Reset  BT      Boot     RGB eff  MB5       RGB off  RGB on  Boot     Reset   ScrLk   Pause
 
-> `debounce` 分组中可以切换 Central / Peripheral 来源；修改 Central 或使用按键会自动同步到另一侧，单独修改 Peripheral 只影响副手半边。
+                     ·  ·  ·                       ·  ·  ·
+```
 
-DYA Studio 使用网址：https://studio.dya.cormoran.works/
+- `USB` and `BT` choose where keystrokes are sent.
+- `Unlock` unlocks ZMK Studio. `Reset` restarts that half, and `Boot` puts it in bootloader mode for flashing.
 
----
+### Joystick, knob and extra key
 
-- [中文](README.md)
-- [English](README_EN.md)
+| Control | Action |
+|---|---|
+| Joystick | Moves the mouse pointer; press for left click |
+| Knob | Volume up / down |
+| Extra key next to `B` | Space on QWERTY and L2, mute on L1 and Fn |
 
-# 睫毛外设 (Eyelash Peripherals) Corne ZMK 仓库
+### Key combinations
 
-**该键盘与 [foostan's Corne](https://github.com/foostan/crkbd) 不同，无法与标准的 `corne` 固件兼容。**
+| Keys | Action |
+|---|---|
+| L1 + `Y` and `U` together | Clear the current Bluetooth profile |
+| L1 + `Y` and `P` together | Clear **all** Bluetooth profiles |
+| `Q` + `S` + `Z` together, then hold for 2 seconds | Turn the keyboard off. Press the reset switch once to wake it |
 
-![睫毛外设 Corne 的照片](https://ae01.alicdn.com/kf/Sa797fee25edd44248fbfdb0e13d44e00B.jpg)
+### Diagram
 
--2026/6/22 键盘支持DYA STUDIO改键了中文用户联系店主索取中文版DYA STUDIO安装包。这个上位机软件改键比ZMK studio更好用。
-
-## DYA Studio 运行时功能（main 分支）
-
-本分支升级到 ZMK 4.1 DYA 固件栈，并启用以下可在 DYA Studio 中在线编辑的功能（仅需刷左手/中央侧）：
-
-- **Combos（组合键）**：组合键可按槽位在线配置。
-- **Macros（宏）**：在 Studio 中创建/编辑宏，然后在键位图中绑定 `&rmacro <槽位>`。
-- **Tap dance（点按舞蹈）**：在 Studio 中配置单击/双击/三击行为，然后绑定 `&rtd <ID>`。
-
-相关配置位于 `boards/shields/eyelash_corne/eyelash_corne_left.conf`，模块在 `config/west.yml` 中声明。
-
-如果您需要该键盘的 3D 模型，请发送电子邮件至 `380465425@qq.com`。
-
-## 使用说明
-
-1. [叉取此仓库](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository)。
-2. [点击 **Actions** 选项卡，确保工作流已启用](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow#enabling-a-workflow)。
-3. 确保 [`config/west.yml`](config/west.yml) 中的 `eyelash_corne` 项目仍然有效。`boards/arm/eyelash_corne` 文件夹将从此 URL 下载。
-4. 如果您的叉取中仍存在 `boards/arm/eyelash_corne` 文件夹，请将其删除。
-
-**如果您已经有 ZMK 配置仓库，[您可以将此作为模块添加，而不是叉取](https://zmk.dev/docs/features/modules#building-with-modules)。**
-
-## Corne 键位图
+GitHub redraws this diagram after each pushed keymap change.
 
 ![Diagram of config/eyelash_corne.keymap](keymap-drawer/eyelash_corne.svg "generated by @caksoylar's Keymap Drawer")
+
+## Build
+
+1. Edit `config/eyelash_corne.keymap`, then commit and push.
+2. GitHub Actions runs **Build ZMK firmware**. On a new fork, enable workflows in the **Actions** tab first.
+3. Open the finished run, then download and unzip the `firmware` artifact.
+
+## Flash
+
+To flash a half, plug it in by USB, double-tap its reset switch, and drag the `.uf2` file onto the drive that appears.
+
+**For a keymap change,** flash only the left half with `eyelash_corne_studio_left.uf2`. If the old layout still shows up, restore the default keymap in DYA Studio, because a layout saved there overrides this file.
+
+**For the first flash or a firmware upgrade,** flash both halves with files from the same build. Back up your DYA Studio settings first, because the reset clears saved settings and Bluetooth pairings.
+
+1. Flash `settings_reset` to each half and wait for both to finish.
+2. Flash the file containing `left` to the left half, and the file containing `right` to the right half.
+3. Restart both halves, remove the old pairing from your computer or phone, and pair again.
+
+## DYA Studio
+
+[DYA Studio](https://studio.dya.cormoran.works/) edits the keymap, combos, macros and tap dances without reflashing. USB is faster, so connect the left half by cable when you can.
+
+To connect over Bluetooth:
+
+1. Pair the keyboard, select Bluetooth output, and choose Bluetooth in DYA Studio. No unlock key is needed.
+2. The keyboard is discoverable for 60 seconds after it switches to Bluetooth output. To start another 60 seconds, press L1 + `P`.
+3. Wait for each load or save to finish before disconnecting.
+
+Bluetooth profiles can't be switched from the DYA Studio page over Bluetooth. Use the keys on L1, or connect by USB.
+
+Only pair with devices you trust. The 60-second limit controls discovery and does not lock editing.
+
+To use a macro or tap dance created in DYA Studio, bind `&rmacro <slot>` or `&rtd <ID>` in the keymap.
+
+## Debounce
+
+The default is **3 ms**, adjustable from **1 to 20 ms**. Lower values respond faster but can cause double-typing or missed presses on some switches. If that happens, raise the value. The setting survives restarts and syncs to both halves.
+
+- **With keys:** hold L1, then press Ctrl for -1 ms or GUI for +1 ms.
+- **With DYA Studio:** go to **Settings > Advanced Settings > debounce**, edit `ms`, and click **Save**. If the section is missing, click **Reload**. Editing only the Peripheral source changes the right half alone.
+
+## Bluetooth latency
+
+The keyboard asks for a 7.5 ms connection interval, then 11.25 ms and 15 ms if needed. The computer or phone decides the actual value. Hold L1 for 3 seconds to see the interval and peripheral latency (P) on the left display.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `config/eyelash_corne.keymap` | Layers, combos and knob behaviour |
+| `config/eyelash_corne.conf` | Shared settings: sleep, RGB, debounce |
+| `config/west.yml` | ZMK version and modules |
+| `boards/shields/eyelash_corne/` | Hardware definition for the keyboard |
+| `build.yaml` | Firmware files that GitHub builds |
