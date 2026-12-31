@@ -58,12 +58,10 @@ Deb-   7  8  9  0  *        RGB   RGB   RGB  RGB    End     PgDn
 \      ,  .  =  '  "        -  _  !  <  >  ·
 ;      (  )  ~  `  $        &  |  %  [  ]  ·
 
-      ·  ·  Space           Enter  ·  ·
+      ·  ·  Enter           Space  ·  ·
 ```
 
 Shift and Tab type `\` and `;` on this layer. For a shortcut that uses Shift, press Shift first, then hold L2. Ctrl, Alt and the right GUI key work in any order.
-
-Space and Enter are the other way around from QWERTY on this layer.
 
 ### Fn
 

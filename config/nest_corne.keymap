@@ -113,7 +113,7 @@
 &trans    &kp LBRC   &kp RBRC   &kp COLON  &kp AT     &kp QMARK                              &mmv MOVE_UP                     &kp PLUS   &kp CARET  &kp ASTRK  &kp FSLH  &kp HASH  &trans
 &kp BSLH  &kp COMMA  &kp DOT    &kp EQUAL  &kp SQT    &kp DQT                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp UNDER  &kp EXCL   &kp LT    &kp GT    &trans
 &kp SEMI  &kp LPAR   &kp RPAR   &kp TILDE  &kp GRAVE  &kp DLLR   &trans                      &mmv MOVE_DOWN                   &kp AMPS   &kp PIPE   &kp PRCNT  &kp LBKT  &kp RBKT  &trans
-                                    &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
+                                    &trans     &trans     &kp RET                                                               &kp SPACE  &trans     &trans
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
