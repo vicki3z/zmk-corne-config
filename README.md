@@ -152,7 +152,7 @@ To use a macro or tap dance created in DYA Studio, bind `&rmacro <slot>` or `&rt
 
 ## Debounce
 
-The default is **3 ms**, adjustable from **1 to 20 ms**. Lower values respond faster but can cause double-typing or missed presses on some switches. If that happens, raise the value. The setting survives restarts and syncs to both halves.
+The default is **10 ms**, adjustable from **1 to 20 ms**. Lower values respond faster but can cause double-typing or missed presses on some switches. If that happens, raise the value. The setting survives restarts and syncs to both halves.
 
 - **With keys:** hold L1, then press Tab for -1 ms or the left GUI key for +1 ms.
 - **With DYA Studio:** go to **Settings > Advanced Settings > debounce**, edit `ms`, and click **Save**. If the section is missing, click **Reload**. Editing only the Peripheral source changes the right half alone.
