@@ -24,15 +24,16 @@ In the diagrams below, `·` means the key does the same as on the QWERTY layer.
 ### QWERTY
 
 ```
-Tab    Q  W  E  R  T        Y  U  I  O  P  Esc
-Shift  A  S  D  F  G        H  J  K  L  ;  '
-Ctrl   Z  X  C  V  B        N  M  ,  .  /  RAlt
+Esc    Q  W  E  R  T        Y  U  I  O  P  Ctrl
+Shift  A  S  D  F  G        H  J  K  L  ;  Alt
+Tab    Z  X  C  V  B        N  M  ,  .  /  GUI
 
-      GUI  L1  Space        Enter  L2  Bspc
+      GUI  L1  Enter        Space  L2  Bspc
 ```
 
 - Double-tap Shift for Caps Lock.
 - Space and Enter type normally when tapped, and switch to the Fn layer when held.
+- `'` and `"` are on L2, at `F` and `G`.
 
 ### L1 - Number
 
@@ -47,6 +48,7 @@ Deb-   7  8  9  0  *        RGB   RGB   RGB  RGB    End     PgDn
 - `BT1` to `BT4` select a Bluetooth profile.
 - `Studio` makes the keyboard discoverable to DYA Studio for 60 seconds.
 - `Deb-` and `Deb+` adjust the [debounce time](#debounce).
+- Ctrl, Alt and both GUI keys do something else on this layer. For a shortcut such as Ctrl + `1`, press Ctrl first, then hold L1.
 - The RGB keys on `N` `M` `,` `.` are: previous effect, effect speed up, brightness up, brightness down.
 
 ### L2 - Symbol
@@ -59,7 +61,9 @@ Deb-   7  8  9  0  *        RGB   RGB   RGB  RGB    End     PgDn
       ·  ·  Space           Enter  ·  ·
 ```
 
-Shift and Ctrl type `\` and `;` on this layer. For a shortcut such as Ctrl + `/`, press Ctrl first, then hold L2.
+Shift and Tab type `\` and `;` on this layer. For a shortcut that uses Shift, press Shift first, then hold L2. Ctrl, Alt and the right GUI key work in any order.
+
+Space and Enter are the other way around from QWERTY on this layer.
 
 ### Fn
 
@@ -152,7 +156,7 @@ To use a macro or tap dance created in DYA Studio, bind `&rmacro <slot>` or `&rt
 
 The default is **3 ms**, adjustable from **1 to 20 ms**. Lower values respond faster but can cause double-typing or missed presses on some switches. If that happens, raise the value. The setting survives restarts and syncs to both halves.
 
-- **With keys:** hold L1, then press Ctrl for -1 ms or GUI for +1 ms.
+- **With keys:** hold L1, then press Tab for -1 ms or the left GUI key for +1 ms.
 - **With DYA Studio:** go to **Settings > Advanced Settings > debounce**, edit `ms`, and click **Save**. If the section is missing, click **Reload**. Editing only the Peripheral source changes the right half alone.
 
 ## Bluetooth latency
